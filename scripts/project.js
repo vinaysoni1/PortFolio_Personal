@@ -1,96 +1,120 @@
-// /**<div class="project-info">
-//     <h3>01</h3>
-//     <h4>Fullstack Thread Clone</h4>
-//     <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Commodi, error?</p>
-//     <div class="tech-stack">
-//         <span>MongoDB</span>
-//         <span>MongoDB</span>
-//     </div>
-//     <hr />
-//     <div class="links">
+const projectList = [{
+    id: 1,
+    number: "01",
+    title: "Fullstack Thread Clone",
+    des: "Lorem ipsum dolor sit amet consectetur, adipisicing elit. Commodi, error?",
+    techstack: ["mongoDB", "React", "JS", "Express"],
+    image: "assets/project1.webp",
+    Livelinks: "#",
+    GithubLink: "#",
+}, {
+    id: 2,
+    number: "02",
+    title: "SAAS Canva Website",
+    des: "Lorem ipsum dolor sit amet consectetur, adipisicing elit. Commodi, error?",
+    techstack: ["mongoDB", "React", "JS", "Express"],
+    image: "assets/project2.webp",
+    Livelinks: "#",
+    GithubLink: "#",
+}];
 
-//         <a href=""><i class="ph ph-arrow-right"></i></a>
-//         <a href=""><i class="ph ph-github-logo"></i></a>
-//     </div>
-// </div>**/
+const project = document.querySelector(".projects");
 
-// //  <div class="carasoul">
-// //                     <img src="assets/project1.webp" alt="">
+let curindex = 0;
 
-// //                     <div class="arrows">
-// //                         <a href="#"><i class="ph ph-caret-left"></i></a>
-// //                         <a href="#"><i class="ph ph-caret-right"></i></a>
-// //                     </div>
-// //                 </div>
+const renderProject = (index) => {
+    const projectContent = projectList[index];
+    const previosDesabled = curindex === 0;
+    const nextDisabled = curindex === projectList.length - 1;
 
-// const projectList = [{
-//     id: 1,
-//     number: "01",
-//     tittle: "Fullstack Thread Clone",
-//     des: "Lorem ipsum dolor sit amet consectetur, adipisicing elit. Commodi, error?",
-//     techstack: ["mongoDB", "React", "JS", "Express"],
-//     image: "assets/project1.webp",
-//     Livelinks: "#",
-//     GithubLink: "#",
-// }, {
-//     id: 2,
-//     number: "02",
-//     tittle: "SAAS Canva Website",
-//     des: "Lorem ipsum dolor sit amet consectetur, adipisicing elit. Commodi, error?",
-//     techstack: ["mongoDB", "React", "JS", "Express"],
-//     image: "assets/project2.webp",
-//     Livelinks: "#",
-//     GithubLink: "#",
-// }];
+    project.innerHTML = `
+    <div class="project-info">
+    <h3>${projectContent?.number}</h3>
+    <h4>${projectContent?.title}</h4>
+    <p>${projectContent?.des}</p>
+    <div class="tech-stack">
+        ${projectContent?.techstack?.map((tech, i) => {
+        return `
+            <span key=${i}>${tech}
+            </span>
+            `;
 
-// const project = document.querySelector(".projects");
+    }).join("")}
+    </div>
+    <hr />
+    <div class="links">
 
-// let curindex = 0;
+        <a href=${projectContent?.Livelinks}><i class="ph ph-arrow-right"></i></a>
+        <a href=${projectContent?.GithubLink}><i class="ph ph-github-logo"></i></a>
+    </div>
+</div>
+<div class="carasoul">
 
-// const renderProject = (index) => {
-//     const projectContent = projectList[index];
-//     const previosDesabled = curindex === 0;
-//     const nextDisabled = curindex === projectList.length - 1;
+            <img src="${projectContent?.image}"
+                 alt="${projectContent?.title}">
 
-//     project.innerHTML =`
-//     <div class="project-info">
-//     <h3>${projectContent?.number}</h3>
-//     <h4>${projectContent?.tittle}</h4>
-//     <p>${projectContent?.des}</p>
-//     <div class="tech-stack">
-//         ${projectContent?.techstack?.map((tech, i) => {
-//         return `
-//             <span key=${i}>${tech}</span>
-//             `;
+            <div class="arrows">
 
-//     })}
-//     </div>
-//     <hr />
-//     <div class="links">
+                <a href="#" id="previous" class="${previosDesabled ? "disabled-btn" : " "}">
+                    <i class="ph ph-caret-left"></i>
+                </a>
 
-//         <a href="${projectContent?.Livelinks}"><i class="ph ph-arrow-right"></i></a>
-//         <a href="${projectContent?.GithubLink}"><i class="ph ph-github-logo"></i></a>
-//     </div>
-// </div>
-// <div class="carasoul">
+                <a  href="#" id="next" class="${nextDisabled ? "disabled-btn" : " "}">
+                    <i class="ph ph-caret-right"></i>
+                </a>
 
-//             <img src="${projectContent.image}"
-//                  alt="${projectContent.tittle}">
+            </div>
 
-//             <div class="arrows">
+        </div>
+`;
+}
+project.addEventListener("click", (e) => {
+    e.preventDefault();
 
-//                 <button id="previous" class=${previosDesabled ? "disabled-btn" : " "}>
-//                     <i class="ph ph-caret-left"></i>
-//                 </button>
+    if (e.target.closest("#previous")) {
+        if (curindex > 0) {
+            curindex--;
+            renderProject(curindex);
+        }
+    }
 
-//                 <button id="next" class=${nextDisabled ? "disabled-btn" : " "}>
-//                     <i class="ph ph-caret-right"></i>
-//                 </button>
+    if (e.target.closest("#next")) {
+        if (curindex < projectList.length - 1) {
+            curindex++;
+            renderProject(curindex);
+        }
+    }
+});
 
-//             </div>
+renderProject(curindex);
 
-//         </div>
-// `
+
+
+{/* <div class="project-info">
+    <h3>01</h3>
+    <h4>Fullstack Thread Clone</h4>
+    <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Commodi, error?</p>
+    <div class="tech-stack">
+        <span>MongoDB</span>
+        <span>MongoDB</span>
+    </div>
+    <hr />
+    <div class="links">
+
+        <a href=""><i class="ph ph-arrow-right"></i></a>
+        <a href=""><i class="ph ph-github-logo"></i></a>
+    </div>
+</div> */}
+
+//  <div class="carasoul">
+//                     <img src="assets/project1.webp" alt="">
+
+//                     <div class="arrows">
+//                         <a href="#"><i class="ph ph-caret-left"></i></a>
+//                         <a href="#"><i class="ph ph-caret-right"></i></a>
+//                     </div>
+//                 </div>
+
 
 // document.getElementById('previous').addEventListener("click", (e)=>{
 //     e.preventDefault();
@@ -109,6 +133,6 @@
 //         renderProject(curindex)
 //     }
 
-// })    
-// }
+// }) ;   
+// };
 // renderProject(curindex);
