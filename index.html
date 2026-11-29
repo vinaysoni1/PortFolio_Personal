@@ -6,12 +6,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PortFolio-Website</title>
     <link rel="shortcut icon" href="assets/Lion-Head-Logo-Design.jpg" type="image/x-icon">
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
 </head>
 <link rel="stylesheet" href="Style/Style.css">
 <link rel="stylesheet" href="Style/home.css">
 <link rel="stylesheet" href="Style/services.css">
 <link rel="stylesheet" href="Style/about.css">
 <link rel="stylesheet" href="Style/project.css">
+<link rel="stylesheet" href="Style/contact.css">
 <link rel="stylesheet" type="text/css"
     href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css" />
 
@@ -59,10 +61,10 @@
 
                     <div class="social-icon">
 
-                        <a href="#"><i class="ph ph-github-logo"></i></a>
-                        <a href="#"><i class="ph ph-linkedin-logo"></i></a>
-                        <a href="#"><i class="ph ph-instagram-logo"></i> </a>
-                        <a href="#"><i class="ph ph-youtube-logo"></i></a>
+                        <a href="https://github.com/vinaysoni1"><i class="ph ph-github-logo"></i></a>
+                        <a href="https://www.linkedin.com/in/vinay-soni-b2818633b/"><i class="ph ph-linkedin-logo"></i></a>
+                        <a href="https://www.instagram.com/____vinayy_45?lqvp=MTc5eWgwOWdmbHlucA=="><i class="ph ph-instagram-logo"></i> </a>
+                        <a href="https://www.youtube.com/@Vinayyyyy___2"><i class="ph ph-youtube-logo"></i></a>
 
                     </div>
 
@@ -158,16 +160,68 @@
 
         <section id="project" class="content">
             <div class="projects">
-            
+
             </div>
 
 
         </section>
-        <section id="contact" class="content">Contact</section>
+
+
+        <section id="contact" class="content">
+
+            <div class="contact-info">
+                <h2>Let`s Work <span>Together.</span></h2>
+                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Repudiandae esse eligendi incidunt
+                    dignissimos expedita. Earum architecto reprehenderit ab nihil repellendus!</p>
+                <div class="contact-media">
+                </div>
+            </div>
+
+            <form action="#" id="contact-form">
+                <fieldset>
+                    <legend> <span>Contact</span> Me !</legend>
+
+                    <div class="feilds">
+                        <div>
+                            <label for="Name">Name:</label>
+                            <input type="text" name="name" id="name" placeholder="Enter Your Name " required>
+                        </div>
+
+                        <div>
+                            <label for="email">Email:</label>
+                            <input type="email" name="email" id="email" placeholder="Enter Your email " required>
+                        </div>
+
+                        <div>
+                            <label for="phone">Phone:</label>
+                            <input type="tel" name="phone" id="phone" placeholder="+91" required>
+                        </div>
+
+                        <div>
+                            <label for="message">Message:</label>
+                            <textarea name="message" id="message" cols="30" rows="5" placeholder="Enter Your Message..."
+                                required></textarea>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn" id="send-msg">Send Message</button>
+                </fieldset>
+            </form>
+        </section>
     </div>
     <script src="scripts/Script.js" type="module" defer></script>
     <script src="scripts/about.js" type="module" defer></script>
     <script src="scripts/project.js" type="module" defer></script>
+    <script src="scripts/contact.js" type="module" defer></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>
+    <script type="text/javascript">
+        (function () {
+
+            emailjs.init({
+                publicKey: "5p7Rz0a4w0qHeryum",
+            });
+        })();
+    </script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
 
 </body>
 
