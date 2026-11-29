@@ -16,13 +16,13 @@
 
 }
 .project-info h3{
-    font-size: 5rem;
+    font-size: 3rem;
     -webkit-text-stroke:1px var(--white) ;
     color: transparent;
 }
 
 .project-info h4{
-    font-size: 3rem;
+    font-size: 2rem;
    
 }
 .project-info p{
@@ -92,10 +92,10 @@
     align-self: center;
 }
 .disabled-btn{
-    color: var(--disabled);
-    border-color: var(--disabled);
+    color: var(--disabled) !important;
+    border-color: var(--disabled) !important;
     pointer-events: none;
-    opacity: .5;
+    opacity: 0.5;
 }
 .disabled-btn:hover{
     box-shadow: none;

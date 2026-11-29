@@ -1,22 +1,22 @@
 const projectList = [{
     id: 1,
     number: "01",
-    title: "Fullstack Thread Clone",
-    des: "Lorem ipsum dolor sit amet consectetur, adipisicing elit. Commodi, error?",
-    techstack: ["mongoDB", "React", "JS", "Express"],
-    image: "assets/project1.webp",
-    Livelinks: "#",
-    GithubLink: "#",
+    title: "Tudo-List",
+    des: "A clean and responsive Todo-List web app built with React and TailwindCSS for managing daily tasks effortlessly.",
+    techstack: ["HTML", "React", "TailwindCSS"],
+    image: "assets/tudolist.png",
+    Livelinks: "https://vinay-tudo.netlify.app/",
+    GithubLink: "https://github.com/vinaysoni1",
 }, {
     id: 2,
     number: "02",
-    title: "SAAS Canva Website",
-    des: "Lorem ipsum dolor sit amet consectetur, adipisicing elit. Commodi, error?",
-    techstack: ["mongoDB", "React", "JS", "Express"],
-    image: "assets/project2.webp",
+    title: "NetFlix-Clone",
+    des: "A visually appealing and responsive Netflix Clone built using HTML and CSS, featuring a modern user interface inspired by Netflix with movie sections, banners, and attractive layouts.",
+    techstack: ["HTML", "CSS"],
+    image: "assets/Netflix-clone.png",
     Livelinks: "#",
-    GithubLink: "#",
-}];
+    GithubLink: "https://github.com/vinaysoni1",
+},];
 
 const project = document.querySelector(".projects");
 
@@ -35,11 +35,8 @@ const renderProject = (index) => {
     <div class="tech-stack">
         ${projectContent?.techstack?.map((tech, i) => {
         return `
-            <span key=${i}>${tech}
-            </span>
-            `;
-
-    }).join("")}
+            <span key=${i}>${tech}</span>`;
+    }).join(",")}
     </div>
     <hr />
     <div class="links">
@@ -55,11 +52,11 @@ const renderProject = (index) => {
 
             <div class="arrows">
 
-                <a href="#" id="previous" class="${previosDesabled ? "disabled-btn" : " "}">
+                <a href="#" id="previous" class=${previosDesabled ? "disabled-btn" : " "}>
                     <i class="ph ph-caret-left"></i>
                 </a>
 
-                <a  href="#" id="next" class="${nextDisabled ? "disabled-btn" : " "}">
+                <a  href="#" id="next" class=${nextDisabled ? "disabled-btn" : " "}>
                     <i class="ph ph-caret-right"></i>
                 </a>
 
@@ -67,72 +64,31 @@ const renderProject = (index) => {
 
         </div>
 `;
-}
-project.addEventListener("click", (e) => {
-    e.preventDefault();
 
-    if (e.target.closest("#previous")) {
+
+    document.getElementById('previous').addEventListener("click", (e) => {
+        e.preventDefault();
+
         if (curindex > 0) {
             curindex--;
-            renderProject(curindex);
+            renderProject(curindex)
         }
-    }
 
-    if (e.target.closest("#next")) {
+    })
+    document.getElementById('next').addEventListener("click", (e) => {
+        e.preventDefault();
+
         if (curindex < projectList.length - 1) {
             curindex++;
-            renderProject(curindex);
+            renderProject(curindex)
         }
-    }
-});
 
+    });
+}
 renderProject(curindex);
 
 
 
-{/* <div class="project-info">
-    <h3>01</h3>
-    <h4>Fullstack Thread Clone</h4>
-    <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Commodi, error?</p>
-    <div class="tech-stack">
-        <span>MongoDB</span>
-        <span>MongoDB</span>
-    </div>
-    <hr />
-    <div class="links">
-
-        <a href=""><i class="ph ph-arrow-right"></i></a>
-        <a href=""><i class="ph ph-github-logo"></i></a>
-    </div>
-</div> */}
-
-//  <div class="carasoul">
-//                     <img src="assets/project1.webp" alt="">
-
-//                     <div class="arrows">
-//                         <a href="#"><i class="ph ph-caret-left"></i></a>
-//                         <a href="#"><i class="ph ph-caret-right"></i></a>
-//                     </div>
-//                 </div>
 
 
-// document.getElementById('previous').addEventListener("click", (e)=>{
-//     e.preventDefault();
 
-//     if(curindex>0){
-//         curindex--;
-//         renderProject(curindex)
-//     }
-
-// })
-// document.getElementById('next').addEventListener("click", (e)=>{
-//     e.preventDefault();
-
-//     if(curindex<projectList.length-1){
-//         curindex++;
-//         renderProject(curindex)
-//     }
-
-// }) ;   
-// };
-// renderProject(curindex);
