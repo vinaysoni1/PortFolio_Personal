@@ -16,12 +16,22 @@ const projectList = [{
     image: "assets/Netflix-clone.png",
     Livelinks: "#",
     GithubLink: "https://github.com/vinaysoni1",
-},];
+},
+ {
+    id: 3,
+    number: "03",
+    title: "Weather-Clone",
+    des: "A clean and responsive Weather App UI built using HTML and CSS, featuring an attractive design to display weather information, temperature, and weather conditions.",
+    techstack: ["HTML", "CSS"],
+    image: "assets/weather-clone.png",
+    Livelinks: "weather-cln.netlify.app",
+    GithubLink: "https://github.com/vinaysoni1",
+},
+];
 
 const project = document.querySelector(".projects");
 
 let curindex = 0;
-
 const renderProject = (index) => {
     const projectContent = projectList[index];
     const previosDesabled = curindex === 0;
@@ -35,7 +45,7 @@ const renderProject = (index) => {
     <div class="tech-stack">
         ${projectContent?.techstack?.map((tech, i) => {
         return `
-            <span key=${i}>${tech}</span>`;
+            <span key=${i}>${tech}</span>`
     }).join(",")}
     </div>
     <hr />
@@ -86,9 +96,3 @@ const renderProject = (index) => {
     });
 }
 renderProject(curindex);
-
-
-
-
-
-
