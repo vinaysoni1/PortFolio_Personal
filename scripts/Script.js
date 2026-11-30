@@ -82,20 +82,20 @@ navlink.forEach((link) => {
         if (tabName === "services") {
             const serviceList = [{
                 id: 1,
-                icon: "ph-code",
+                icon: "ph ph-laptop",
                 text: "Frontend Development",
                 para: "I build interactive and user-friendly websites using HTML, CSS and JavaScript..."
 
             },
             {
                 id: 2,
-                icon: "ph-paint-brush",
+                icon: "ph ph-rocket-launch",
                 text: "React Development",
                 para: "I develop reusable components and dynamic user interfaces using React...",
             },
             {
                 id: 3,
-                icon: "ph-trend-up",
+                icon: "ph ph-globe",
                 text: "Responsive Web Design",
                 para: "I create responsive websites that work across mobile, tablet and desktop devices...",
             },
@@ -107,13 +107,13 @@ navlink.forEach((link) => {
             },
             {
                 id: 5,
-                icon: "ph-video",
+                icon: "ph ph-lightning",
                 text: "Java Programming",
                 para: "I write Java programs and practice object-oriented programming and problem-solving...",
             },
             {
                 id: 6,
-                icon: "ph-camera",
+                icon: "ph ph-database",
                 text: "Database Management",
                 para: "I work with MongoDB to understand database structures and manage application data...",
             },
