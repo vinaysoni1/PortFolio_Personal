@@ -115,6 +115,11 @@
     font-size: 1.5rem;
     text-align: justify;
 }
+.bottem {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
 
 @media screen and (width>=768px) {
     #home.active.content {
@@ -140,13 +145,16 @@
     }
 
     .bottem {
-        display: flex;
+        /* display: grid;
         flex-direction: row;
         grid: 20px;
+        align-items: center; */
+
+        display: flex;
+        flex-direction: row;
         align-items: center;
-
-
     }
+    
     .btn{
         border-radius: 50%;
     }
@@ -188,11 +196,11 @@
 
 }
 
-.bottem {
+/* .bottem {
     display: flex;
-    flex-direction: row;
+    flex-direction: column;
     gap: 30px;
-}
+} */
 
 .btn{
     width: 12rem;
