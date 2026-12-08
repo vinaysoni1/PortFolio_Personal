@@ -202,8 +202,8 @@
     gap: 30px;
 } */
 
-.btn{
-    width: 12rem;
+.btn  {
+    width: 15rem;
     padding: 0.8rem 0;
     font-size: 1.3rem;
     font-weight: 600;
@@ -212,7 +212,15 @@
     cursor: pointer;
     border: none;
     transition: all 0.3s ease;
+    /* text-decoration: none; */
 
+}
+.btn a{
+    text-decoration: none;
+    color:black;
+}
+.btn a:hover{
+    color: white;
 }
 
 .btn:hover {
